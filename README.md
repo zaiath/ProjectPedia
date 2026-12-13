@@ -126,11 +126,35 @@ Port 5433 is used on purpose: a local PostgreSQL 17 already uses 5432. The crede
 
 - **No login.** Anyone who can open the app can see everything that is indexed.
 - **Sensitive files are excluded by file name only.** A sensitive document with a neutral file name will be indexed.
-- **Redaction is pattern-based.** Aadhaar, PAN, SSN, bank account and IFSC numbers are masked with regular expressions. Free text such as "his salary is 18 lakh" will not be caught.
+- **Redaction is pattern-based.** Aadhaar, PAN, SSN, bank account and IFSC numbers are masked with regular expressions. Free text such as "his salary is 1.8 million" will not be caught.
 - **Scanned PDFs are not read.** There is no OCR yet, so scanned pages have no searchable text.
 - **Answers without an LLM are extracted sentences.** They are grounded but read poorly until an LLM provider is chosen.
 - **Real personal data should not be indexed.** Use the synthetic test folder for development. Check with your compliance owner before using real employee data (Aadhaar and personal data have legal limits in India).
 
+## Ingestion (M1)
+
+Scan a folder, redact identifiers and write the catalogue. Run from `backend/` with the venv active.
+
+```powershell
+# scan the folder set in SOURCE_PATH (.env)
+python -m app.ingest
+
+# scan a specific folder (overrides SOURCE_PATH), e.g. the synthetic test corpus
+python -m app.ingest --source "..\test-corpus\project-docs"
+
+# keep rescanning every SCAN_INTERVAL_MINUTES (needs SCAN_MODE=scheduled in .env)
+python -m app.ingest --watch
+
+# run the tests
+pytest
+```
+
+Outputs, written to `data/` (git-ignored):
+- `data/catalogue.csv`: one row per file with its status and reason.
+- `data/extracted/`: redacted text of each indexed file.
+
+Statuses: `indexed`, `duplicate` (same SHA-256 as an earlier file), `failed` (unreadable or no text), `unsupported` (format not in v1), `excluded` (sensitive file name, never opened), `skipped` (lock file, empty file, or too large).
+
 ## Milestones
 
-See [PLAN.md](PLAN.md) section 3. Current milestone: M0.
+See [PLAN.md](PLAN.md) section 3. Current milestone: M1 (ingestion), built and tested on the synthetic corpus.

@@ -12,7 +12,7 @@ Status: **Draft, decisions pending** (see section 7). No code is written yet bey
 ### In Scope (MVP / Phase 1)
 * **One source folder**, set in `.env` as `SOURCE_PATH`. It can be a local folder or a mapped network drive (for example J: or a UNC path). The app reads it in place and does not copy the files to S3.
 * **Rescan control in `.env`:** `SCAN_MODE` (`manual` or `scheduled`) and `SCAN_INTERVAL_MINUTES`.
-* **Formats (proposed, confirm):** PDF, DOCX, PPTX, XLSX, CSV, TXT, MD. Email and scanned-image OCR are deferred.
+* **Formats (decided, option B):** PDF (text-based), DOCX, PPTX, XLSX, CSV, TXT, MD. Scanned PDFs and images are recorded as "failed: no extractable text" until OCR is added. Email (EML, MSG) and ZIP are not in v1.
 * **Ingestion rules:** skip Office lock files (`~$*`), dedupe by SHA-256, keep the file's path and modified date as metadata, record a status and failure reason per file.
 * **Sensitive data:**
   * Exclude files whose names match a configured pattern list (for example `*leave*`, `*salary*`, `*health*`, `*bank*`) from the index.
@@ -29,7 +29,8 @@ Status: **Draft, decisions pending** (see section 7). No code is written yet bey
 * Network-drive sync agent (only needed if the app runs in the cloud).
 * Google Drive, SharePoint/OneDrive, Dropbox connectors.
 * S3 as a document store.
-* OCR for scanned PDFs and images.
+* OCR for scanned PDFs and images. Planned later, and it should run locally (Tesseract, no cloud calls).
+* Email ingestion (EML, MSG) and ZIP archives. Not planned for v1.
 * HITL approval queue, persona prompts (Dev, Architect, PO, SM), GraphQL API, streaming answers.
 * MCP server for Claude/Copilot (M8).
 * MS Teams or Slack bot.
@@ -41,7 +42,7 @@ Dates are set when you start. Each milestone has a gate you must pass before the
 | Phase | Milestone | Learn | Exit gate | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **M0** | **Day zero:** decisions confirmed, git repo created, README with limitations, `.env.example`, synthetic test folder (35 mixed files, including fake Aadhaar, SSN, salary and leave files) | Requirements from messy data | Test folder exists (done, `test-corpus/`); decisions in section 7 answered (open) | In Progress |
-| **M1** | **Ingestion:** parse each format, catalogue every file, dedupe, skip lock files, exclude sensitive names, redact identifiers, scan modes from `.env` | Real-world file problems, hashing, config | Catalogue report for the test folder; redaction test finds no raw identifiers in stored text | Pending |
+| **M1** | **Ingestion:** parse each format, catalogue every file, dedupe, skip lock files, exclude sensitive names, redact identifiers, scan modes from `.env` | Real-world file problems, hashing, config | Catalogue report for the test folder; redaction test finds no raw identifiers in stored text | Built and tested: 38 tests pass; CLI output matches the answer key (not committed) |
 | **M2** | **Storage and retrieval:** PostgreSQL + pgvector schema, chunking with metadata, embeddings, top-k search | Chunk size, vectors, nearest neighbours | Search returns the right source for 10 known questions | Pending |
 | **M3** | **Answers and API:** FastAPI endpoints (`/documents`, `/rescan`, `/ask`), grounded answers with citations, "not found" response, input and output guardrails | Grounding, citations, guardrail limits | `/ask` returns cited answers; unknown questions get "not found" | Pending |
 | **M4** | **Angular UI:** Documents page and Ask page | Components, services, HttpClient, a dev proxy to the API | Can rescan and ask questions from the browser, with clickable citations | Pending |
@@ -87,7 +88,7 @@ Dates are set when you start. Each milestone has a gate you must pass before the
 
 ## 7. Open Decisions
 1. **Project name:** keep `projectPedia` as the product name, and rename the folder from `enterprise-rag-v2` to `projectPedia`?
-2. **Formats for v1:** the proposed list in section 2, or a different one?
+2. **Formats for v1:** decided, option B (see section 2).
 3. **Embeddings:** start with a local embedder (no cost, lower quality), or use AWS Titan V2 from the start (cost, needs credentials)?
 4. **LLM:** no LLM at first (extractive answers), or Bedrock Nova Lite from M3?
 5. **PostgreSQL:** start Docker Desktop, or install pgvector on the local PostgreSQL 17?

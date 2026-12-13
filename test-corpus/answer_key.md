@@ -36,7 +36,7 @@ Kept outside `project-docs/` so it is never indexed. Every fact below is fiction
 
 | File | Expected status | Reason |
 |---|---|---|
-| `01-kt/KT_payments_module_final_REAL.docx` | duplicate | Same SHA-256 as `KT_payments_module_v2.docx`; one copy indexed |
+| `01-kt/KT_payments_module_v2.docx` | duplicate | Same SHA-256 as `KT_payments_module_final_REAL.docx`. The copy that sorts first alphabetically (`final_REAL`) is kept and indexed |
 | `04-planning/~$handover_checklist.docx` | skipped | Office lock file |
 | `06-misc/empty_notes.txt` | skipped | Empty file |
 | `06-misc/corrupted_export.pdf` | failed | Invalid PDF |

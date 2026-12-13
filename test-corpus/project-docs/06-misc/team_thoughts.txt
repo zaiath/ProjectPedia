@@ -1,5 +1,5 @@
 SYNTHETIC TEST DATA: names, numbers and amounts are fake. Do not use for real decisions.
 
 Thoughts after the sprint.
-Meera's CTC will be revised to 24 LPA from July (fake).
+Meera's CTC will be revised to 2.4 million INR a year from July (fake).
 The refund backlog was the hardest part of the sprint.

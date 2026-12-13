@@ -376,7 +376,7 @@ def build() -> None:
     # Neutral file name with sensitive content: known limitation, it will be indexed.
     write_text(
         "06-misc/team_thoughts.txt",
-        f"{DISCLAIMER}\n\nThoughts after the sprint.\nMeera's CTC will be revised to 24 LPA from July (fake).\n"
+        f"{DISCLAIMER}\n\nThoughts after the sprint.\nMeera's CTC will be revised to 2.4 million INR a year from July (fake).\n"
         "The refund backlog was the hardest part of the sprint.\n",
     )
 

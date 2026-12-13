@@ -1,0 +1,7 @@
+SYNTHETIC TEST DATA: names, numbers and amounts are fake. Do not use for real decisions.
+
+Meeting notes, 10 May 2026
+Attendees: Meera Nair, Priya Sharma, Dev Patel.
+Decision: move refund worker to 1 minute interval.
+Action: contractor onboarding pending for Anil. Aadhaar on file: 4321 0987 6543.
+Action: update escalation matrix to v2 by Friday.

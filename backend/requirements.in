@@ -1,0 +1,28 @@
+# projectPedia backend: direct dependencies (edit this file, then regenerate requirements.txt)
+# Regenerate:  uv pip compile requirements.in -o requirements.txt --python-version 3.12
+
+# Web API
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+python-multipart
+
+# Database (PostgreSQL + pgvector)
+psycopg[binary,pool]
+pgvector
+
+# Document parsing (M1 ingestion)
+pypdf
+python-docx
+python-pptx
+openpyxl
+
+# HTTP client (used by tests and later by the MCP/AI clients)
+httpx
+
+# Testing (M5)
+pytest
+
+# Optional: AWS Bedrock embeddings/LLM. Enable only if we choose AWS in the decisions.
+# boto3

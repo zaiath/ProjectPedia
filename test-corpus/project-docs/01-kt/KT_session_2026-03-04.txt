@@ -1,0 +1,6 @@
+SYNTHETIC TEST DATA: names, numbers and amounts are fake. Do not use for real decisions.
+
+KT session with Ravi Kumar, 4 March 2026.
+Gateway configuration lives in config/gateway.yaml.
+Never commit merchant keys. Keys are read from the secrets store at startup.
+Open item: the duplicate-refund check is only in the batch path, not the API path.

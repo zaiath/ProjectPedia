@@ -1,0 +1,56 @@
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Local data (extracted text, catalogue, uploads)
+data/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+
+# --- Imported from the GitHub-created .gitignore (Java template) ---
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+# Keep the synthetic corpus ZIP: the Java template above ignores *.zip
+!test-corpus/project-docs/**/*.zip

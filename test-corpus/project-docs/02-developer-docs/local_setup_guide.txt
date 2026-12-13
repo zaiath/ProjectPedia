@@ -1,0 +1,7 @@
+SYNTHETIC TEST DATA: names, numbers and amounts are fake. Do not use for real decisions.
+
+Local setup
+1. Install Python 3.12 and Docker Desktop.
+2. Run docker compose up -d to start the database.
+3. Start the API on port 8080.
+4. Use a test merchant id; never use live keys locally.

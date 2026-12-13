@@ -1,0 +1,5 @@
+table,column,type,notes
+payments,id,uuid,primary key
+payments,amount,numeric(12,2),in paise
+refunds,payment_id,uuid,foreign key to payments
+refunds,status,text,pending or done or failed

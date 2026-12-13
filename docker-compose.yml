@@ -1,0 +1,25 @@
+# Local development database (PostgreSQL 17 + pgvector).
+# Dev-only credentials. Do not reuse these anywhere else.
+# Host port 5433 is used because a local PostgreSQL already listens on 5432.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: projectpedia-db
+    environment:
+      POSTGRES_USER: projectpedia
+      POSTGRES_PASSWORD: projectpedia
+      POSTGRES_DB: projectpedia
+    ports:
+      - "5433:5432"
+    volumes:
+      - pedia_pgdata:/var/lib/postgresql/data
+      - ./infra/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U projectpedia -d projectpedia"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pedia_pgdata:

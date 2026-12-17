@@ -38,6 +38,12 @@ class Settings(BaseSettings):
     # Search (M2): 0 = vectors only, 1 = keywords only. Final score = (1 - w) * vector + w * keyword.
     search_keyword_weight: float = 0.5
 
+    # Answers (M3): how many chunks to cite, and the vector score below which the answer is "not found".
+    # 0.15 sits between the lowest known-question score (0.168) and the highest off-topic score (0.131)
+    # on the synthetic corpus. Re-check it with the M5 golden questions.
+    answer_top_k: int = 3
+    answer_min_score: float = 0.15
+
     @field_validator("source_path", mode="before")
     @classmethod
     def _blank_source_is_unset(cls, value: object) -> object:

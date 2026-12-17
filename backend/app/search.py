@@ -25,7 +25,8 @@ class Hit:
     source_path: str
     section: str
     content: str
-    score: float  # blended score; roughly 0..1, higher is better
+    vector_score: float  # cosine similarity, roughly 0..1; used for the "not found" check
+    score: float  # blended score used for ranking; roughly 0..1, higher is better
 
 
 _HYBRID_SQL = """
@@ -41,7 +42,7 @@ scored AS (
     CROSS JOIN query
     WHERE d.status = 'indexed'
 )
-SELECT source_path, section, content,
+SELECT source_path, section, content, vec_score,
        %s * vec_score
        + %s * COALESCE(kw_score / NULLIF(MAX(kw_score) OVER (), 0), 0) AS score
 FROM scored

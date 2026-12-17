@@ -173,6 +173,25 @@ pytest                                                                   # unit,
 - Search blends vector similarity with PostgreSQL full-text rank. `search_keyword_weight` (default 0.5, or `--keyword-weight` on the CLI) sets the keyword share. On the 10 known questions, top 3 is 10/10 at every weight from 0 to 1. Top 1 is 7/10 from 0 to 0.7 and 6/10 at 1.0, so the blend does not fix top-1 ranking. The remaining top-1 misses need a better embedder (Titan) or a reranker.
 - Database tests are skipped when PostgreSQL is not running.
 
+## Answers and API (M3)
+
+```powershell
+cd backend
+python -m uvicorn app.api:app --port 8000     # API on http://localhost:8000, docs at /docs
+```
+
+| Endpoint | What it does |
+| :--- | :--- |
+| `GET /health` | Liveness check |
+| `GET /documents` | Every catalogued file with its status (needs the database) |
+| `POST /rescan` | Scans `SOURCE_PATH`, redacts, chunks and embeds changed files |
+| `POST /ask` | Body `{"question": "..."}`; returns `found`, `text` and numbered `citations` |
+
+- Answers are extractive: the sentence in each top chunk that shares the most words with the question, numbered `[1]`, `[2]`. No LLM yet (`LLM_PROVIDER=none`).
+- If no chunk's vector score reaches `ANSWER_MIN_SCORE` (default 0.15), the answer is "I could not find this in the indexed documents."
+- Questions must be 3 to 500 characters. Identifiers are masked again in the answer text.
+- There is no login yet. Keep the API on localhost.
+
 ## Milestones
 
-See [PLAN.md](PLAN.md) section 3. Current milestone: M2 (storage and retrieval), built and tested on the synthetic corpus.
+See [PLAN.md](PLAN.md) section 3. Current milestone: M3 (answers and API), built and tested on the synthetic corpus. M2 is committed.

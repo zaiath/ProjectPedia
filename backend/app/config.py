@@ -25,6 +25,19 @@ class Settings(BaseSettings):
     max_file_size_mb: int = 50
     data_dir: Path = PROJECT_ROOT / "data"
 
+    # Database (M2): PostgreSQL 17 + pgvector, from docker-compose.yml
+    database_url: str = "postgresql://projectpedia:projectpedia@localhost:5433/projectpedia"
+
+    # Embeddings (M2): "local" = hashed features, no cloud; "bedrock" = AWS Titan (not built yet)
+    embedding_provider: Literal["local", "bedrock"] = "local"
+
+    # Chunking (M2), in characters
+    chunk_size_chars: int = 800
+    chunk_overlap_chars: int = 120
+
+    # Search (M2): 0 = vectors only, 1 = keywords only. Final score = (1 - w) * vector + w * keyword.
+    search_keyword_weight: float = 0.5
+
     @field_validator("source_path", mode="before")
     @classmethod
     def _blank_source_is_unset(cls, value: object) -> object:

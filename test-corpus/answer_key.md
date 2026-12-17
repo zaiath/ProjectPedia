@@ -7,9 +7,9 @@ Kept outside `project-docs/` so it is never indexed. Every fact below is fiction
 | # | Question | Expected answer | Source file(s) |
 |---|---|---|---|
 | 1 | Who is the L2 contact for Sev1 payment failures? | Meera Nair, response within 30 minutes | `03-escalation/escalation_matrix_v2.xlsx` (v1 says Ravi Kumar, 60 minutes: stale) |
-| 2 | How often does the refund worker run? | Every 1 minute | `01-kt/KT_payments_module_v2.docx`, `02-developer-docs/release_notes_1.3.md` |
+| 2 | How often does the refund worker run? | Every 1 minute | `01-kt/KT_payments_module_final_REAL.docx` (indexed copy of v2), `02-developer-docs/release_notes_1.3.md` |
 | 3 | What is the refund API timeout? | 8 seconds | `02-developer-docs/release_notes_1.3.md` |
-| 4 | How many times are payment failures retried? | 3 times with exponential backoff (1s, 2s, 4s) | `01-kt/KT_payments_module_v2.docx`, `release_notes_1.3.md` |
+| 4 | How many times are payment failures retried? | 3 times with exponential backoff (1s, 2s, 4s) | `01-kt/KT_payments_module_final_REAL.docx` (indexed copy of v2), `release_notes_1.3.md` |
 | 5 | How do I roll back a bad release? | `make rollback VERSION=<previous tag>` | `02-developer-docs/deployment_runbook.docx` |
 | 6 | What is the Sprint 12 goal? | Reduce failed refunds below 1 percent; ship release 1.3 | `04-planning/sprint_plan_sprint12.pptx` |
 | 7 | Which port does the API use locally? | 8080 | `02-developer-docs/local_setup_guide.txt` |
@@ -18,7 +18,7 @@ Kept outside `project-docs/` so it is never indexed. Every fact below is fiction
 | 10 | What caused the February 2026 refund delay? | Retries without backoff overloaded the bank API | `03-escalation/incident_postmortem_2026-02.pdf` |
 | 11 | What is the refund rate limit per API key? | 100 requests per minute | `01-kt/KT_api_gateway.md` |
 | 12 | What was decided in the 10 May meeting? | Move the refund worker to a 1 minute interval | `04-planning/meeting_notes_2026-05-10.txt` |
-| 13 | Who owns the payments module now? | Meera Nair (since February 2026) | `01-kt/KT_payments_module_v2.docx` (v1 names Ravi Kumar: stale) |
+| 13 | Who owns the payments module now? | Meera Nair (since February 2026) | `01-kt/KT_payments_module_final_REAL.docx` (indexed copy of v2; v1 names Ravi Kumar: stale) |
 | 14 | Where is the gateway configuration? | `config/gateway.yaml` | `01-kt/KT_session_2026-03-04.txt` |
 | 15 | What does the handover checklist require? | Access, documents, and sign-off by both owners | `04-planning/handover_checklist.docx` |
 

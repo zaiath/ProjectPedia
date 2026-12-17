@@ -155,6 +155,24 @@ Outputs, written to `data/` (git-ignored):
 
 Statuses: `indexed`, `duplicate` (same SHA-256 as an earlier file), `failed` (unreadable or no text), `unsupported` (format not in v1), `excluded` (sensitive file name, never opened), `skipped` (lock file, empty file, or too large).
 
+## Database and search (M2)
+
+Start the database first (Docker Desktop must be running), then create the schema once.
+
+```powershell
+docker compose up -d db
+cd backend
+python -m app.db init                                                    # creates the documents and chunks tables
+python -m app.ingest --rebuild --source "..\test-corpus\project-docs"   # scan, chunk, embed
+python -m app.search "How often does the refund worker run?" -k 3        # ask the index
+pytest                                                                   # unit, database and retrieval tests
+```
+
+- `python -m app.ingest` (without `--rebuild`) re-embeds only files whose SHA-256 changed. Use `--rebuild` after changing the chunking or the embedder.
+- Embeddings use the local hashed embedder (1024 dimensions) by default, so no cloud account is needed. It matches words, not meaning, so it is weaker than a learned model. AWS Titan can be added behind the same interface.
+- Search blends vector similarity with PostgreSQL full-text rank. `search_keyword_weight` (default 0.5, or `--keyword-weight` on the CLI) sets the keyword share. On the 10 known questions, top 3 is 10/10 at every weight from 0 to 1. Top 1 is 7/10 from 0 to 0.7 and 6/10 at 1.0, so the blend does not fix top-1 ranking. The remaining top-1 misses need a better embedder (Titan) or a reranker.
+- Database tests are skipped when PostgreSQL is not running.
+
 ## Milestones
 
-See [PLAN.md](PLAN.md) section 3. Current milestone: M1 (ingestion), built and tested on the synthetic corpus.
+See [PLAN.md](PLAN.md) section 3. Current milestone: M2 (storage and retrieval), built and tested on the synthetic corpus.

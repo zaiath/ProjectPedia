@@ -17,9 +17,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from app.config import Settings
 from app.ingest.redact import redact
-from app.search import Hit, search
+from app.search import Hit
 
 MIN_QUESTION_CHARS = 3
 MAX_QUESTION_CHARS = 500
@@ -104,8 +103,3 @@ def build_answer(question: str, hits: list[Hit], min_score: float) -> Answer:
     text = "\n".join(f"- {c.snippet} [{c.number}]" for c in citations)
     return Answer(question=question, found=True, text=text, citations=citations)
 
-
-def answer(question: str, settings: Settings) -> Answer:
-    question = validate_question(question)
-    hits = search(question, k=settings.answer_top_k, settings=settings)
-    return build_answer(question, hits, settings.answer_min_score)

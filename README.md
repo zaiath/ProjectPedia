@@ -187,7 +187,10 @@ python -m uvicorn app.api:app --port 8000     # API on http://localhost:8000, do
 | `POST /rescan` | Scans `SOURCE_PATH`, redacts, chunks and embeds changed files |
 | `POST /ask` | Body `{"question": "..."}`; returns `found`, `text` and numbered `citations` |
 
-- Answers are extractive: the sentence in each top chunk that shares the most words with the question, numbered `[1]`, `[2]`. No LLM yet (`LLM_PROVIDER=none`).
+- `/ask` is async. It runs the database search in a worker thread, then calls a PydanticAI agent (`app/agent.py`).
+- The agent must return a typed `GroundedAnswer` (found, text, cited numbers). An output validator rejects citations to sources that don't exist, and asks the model to retry.
+- No real LLM yet (`LLM_PROVIDER=none`). A stand-in model runs offline and cites the best sentence from each source. Swap `model=` for a real model later; the agent and validator stay the same.
+- If no chunk clears the score floor, the model is never called.
 - If no chunk's vector score reaches `ANSWER_MIN_SCORE` (default 0.15), the answer is "I could not find this in the indexed documents."
 - Questions must be 3 to 500 characters. Identifiers are masked again in the answer text.
 - There is no login yet. Keep the API on localhost.

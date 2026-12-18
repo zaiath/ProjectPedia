@@ -24,7 +24,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from app.answer import answer as build_answer_for
+from pydantic_ai.exceptions import UnexpectedModelBehavior
+
+from app.agent import answer_async
 from app.config import Settings, get_settings
 from app.db import connect
 from app.ingest.catalogue import write_outputs
@@ -104,13 +106,14 @@ def rescan() -> dict[str, Any]:
 
 
 @app.post("/ask")
-def ask(body: AskRequest) -> dict[str, Any]:
+async def ask(body: AskRequest) -> dict[str, Any]:
     settings = _settings()
     try:
-        result = build_answer_for(body.question, settings)
+        result = await answer_async(body.question, settings)
     except ValueError as exc:  # question length rules in app.answer
         raise HTTPException(status_code=400, detail=str(exc)) from None
     except psycopg.OperationalError:
         raise HTTPException(status_code=503, detail="Database not reachable") from None
-    payload = asdict(result)
-    return payload
+    except UnexpectedModelBehavior:  # the model kept breaking the output rules after retries
+        raise HTTPException(status_code=502, detail="The answer model returned an invalid answer") from None
+    return asdict(result)

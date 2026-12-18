@@ -5,6 +5,7 @@
 fastapi
 uvicorn[standard]
 pydantic-settings
+pydantic-ai
 python-dotenv
 python-multipart
 
